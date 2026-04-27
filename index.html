@@ -228,6 +228,8 @@ const allQuestions = [
     { id: 196, question: "平衡計分卡（BSC）常運用在何系統模組中作為提供管理工具？", options: ["顧客關係管理（CRM）", "商業智慧（BI）", "供應鏈管理（SCM）", "資料倉儲（DW）"], answer: "商業智慧（BI）" }
 ];
 
+    // 【新增】保存原始選單內容，以便返回
+const originalMenuHTML = document.getElementById('mainCard').innerHTML;
 let quizData = [];
 let currentIndex = 0;
 let score = 0;
@@ -249,13 +251,19 @@ function startQuiz(mode) {
     score = 0;
     renderQuiz();
 }
-
+function goHome() { // 返回
+    document.getElementById('mainCard').innerHTML = originalMenuHTML;
+}
 function renderQuiz() {
     let q = quizData[currentIndex];
+   // 【修改】加入返回主頁按鈕
     document.getElementById('mainCard').innerHTML = `
         <div style="color:gray; margin-bottom:10px;">題目 ${currentIndex + 1} / ${quizData.length}</div>
         <h3>${q.question}</h3>
         <div id="opts"></div>
+        <div style="margin-top:20px; border-top: 1px solid #444; padding-top:20px;">
+            <button class="btn-mode btn-secondary" onclick="goHome()" style="background:#555;">返回主頁</button>
+        </div>
     `;
     q.options.forEach((opt) => {
         let btn = document.createElement('button');
